@@ -80,6 +80,8 @@ header p{color:var(--muted)}
 .item.on{border:0;background:var(--surface)}
 .item b::before{content:"";display:inline-block;width:14px;height:14px;border:1.5px solid #c0392b;border-radius:3px;margin-right:8px;vertical-align:-2px;background:radial-gradient(circle,#c0392b 38%,transparent 42%)}
 .price{color:var(--ink);font-weight:800}
+.pricebox{margin-top:2px}
+.mrp{display:block;color:var(--muted);font-weight:600;font-size:14px;text-decoration:line-through;text-decoration-thickness:1.5px}
 .item:not(.on) .step button[data-d="1"]{background:var(--surface);color:#1ba672;border:1px solid var(--line);border-radius:10px;width:92px;height:38px;padding:0;box-shadow:0 3px 8px rgba(0,0,0,.12)}
 .item:not(.on) .step button[data-d="1"]::after{content:"ADD";font-weight:800;font-size:15px;letter-spacing:.3px}
 .item.on .step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0;gap:0;box-shadow:0 3px 8px rgba(0,0,0,.12)}
@@ -172,32 +174,32 @@ var SHOP_WHATSAPP = "919400103048"; // country code + number, digits only
 var CUTS = ["Curry cut","Medium cut","Biriyani cut","Chilli cut"];
 var F = "Fresh chicken", R = "Ready to fry", S = "Sausages", K = "Snacks", M = "Mince and offal";
 var ITEMS = [
-  {id:"skinl", cat:F, name:"Chicken skinless",  unit:"kg", step:0.5, price:285, cuts:CUTS},
-  {id:"skin",  cat:F, name:"Chicken with skin", unit:"kg", step:0.5, price:285, cuts:CUTS},
-  {id:"breast",cat:F, name:"Boneless breast",   unit:"kg", step:0.5, price:460},
-  {id:"leg",   cat:F, name:"Whole leg",         unit:"kg", step:0.5, price:380},
-  {id:"drum",  cat:F, name:"Drumsticks",        unit:"kg", step:0.5, price:350},
+  {id:"skinl", cat:F, name:"Chicken skinless",  unit:"kg", step:0.5, price:285, mrp:295, cuts:CUTS},
+  {id:"skin",  cat:F, name:"Chicken with skin", unit:"kg", step:0.5, price:255, mrp:285, cuts:CUTS},
+  {id:"breast",cat:F, name:"Boneless breast",   unit:"kg", step:0.5, price:460, mrp:480},
+  {id:"leg",   cat:F, name:"Whole leg",         unit:"kg", step:0.5, price:380, mrp:400},
+  {id:"drum",  cat:F, name:"Drumsticks",        unit:"kg", step:0.5, price:350, mrp:380},
 
-  {id:"c65",   cat:R, name:"Marinated chicken 65",            unit:"pack", pack:"1kg", step:1, price:220},
-  {id:"loll",  cat:R, name:"Marinated lollipop",              unit:"pack", pack:"500g", step:1, price:180},
-  {id:"chilli",cat:R, name:"Marinated boneless chilli chicken",unit:"pack", pack:"500g", step:1, price:185},
-  {id:"mdrum", cat:R, name:"Marinated drumsticks",            unit:"pack", pack:"500g", step:1, price:175},
-  {id:"wings", cat:R, name:"Marinated wings",                 unit:"pack", pack:"500g", step:1, price:165},
+  {id:"c65",   cat:R, name:"Marinated chicken 65",            unit:"pack", pack:"1kg", step:1, price:199, mrp:220},
+  {id:"loll",  cat:R, name:"Marinated lollipop",              unit:"pack", pack:"500g", step:1, price:150, mrp:180},
+  {id:"chilli",cat:R, name:"Marinated boneless chilli chicken",unit:"pack", pack:"500g", step:1, price:180, mrp:185},
+  {id:"mdrum", cat:R, name:"Marinated drumsticks",            unit:"pack", pack:"500g", step:1, price:150, mrp:175},
+  {id:"wings", cat:R, name:"Marinated wings",                 unit:"pack", pack:"500g", step:1, price:169, mrp:169},
 
-  {id:"frank", cat:S, name:"Frankfurter sausage",      unit:"pack", pack:"500g", step:1, price:150},
-  {id:"cock",  cat:S, name:"Cocktail sausage",         unit:"pack", pack:"500g", step:1, price:150},
-  {id:"break", cat:S, name:"Breakfast sausage",        unit:"pack", pack:"500g", step:1, price:150},
-  {id:"peri",  cat:S, name:"Peri peri sausage",        unit:"pack", pack:"500g", step:1, price:165},
-  {id:"biri",  cat:S, name:"Biriyani sausage",         unit:"pack", pack:"500g", step:1, price:165},
-  {id:"cheese",cat:S, name:"Cheese and onion sausage", unit:"pack", pack:"500g", step:1, price:165},
+  {id:"frank", cat:S, name:"Frankfurter sausage",      unit:"pack", pack:"500g", step:1, price:149, mrp:150},
+  {id:"cock",  cat:S, name:"Cocktail sausage",         unit:"pack", pack:"500g", step:1, price:149, mrp:150},
+  {id:"break", cat:S, name:"Breakfast sausage",        unit:"pack", pack:"500g", step:1, price:149, mrp:150},
+  {id:"peri",  cat:S, name:"Peri peri sausage",        unit:"pack", pack:"500g", step:1, price:164, mrp:165},
+  {id:"biri",  cat:S, name:"Biriyani sausage",         unit:"pack", pack:"500g", step:1, price:164, mrp:165},
+  {id:"cheese",cat:S, name:"Cheese and onion sausage", unit:"pack", pack:"500g", step:1, price:164, mrp:165},
 
-  {id:"pop",   cat:K, name:"Chicken popcorn", unit:"pack", pack:"500g", step:1, price:310},
-  {id:"nug",   cat:K, name:"Chicken nuggets", unit:"pack", pack:"500g", step:1, price:330},
-  {id:"strip", cat:K, name:"Chicken strips",  unit:"pack", pack:"500g", step:1, price:350},
+  {id:"pop",   cat:K, name:"Chicken popcorn", unit:"pack", pack:"500g", step:1, price:280, mrp:310},
+  {id:"nug",   cat:K, name:"Chicken nuggets", unit:"pack", pack:"500g", step:1, price:300, mrp:330},
+  {id:"strip", cat:K, name:"Chicken strips",  unit:"pack", pack:"500g", step:1, price:349, mrp:350},
 
-  {id:"mince", cat:M, name:"Minced meat", unit:"pack", pack:"450g", step:1, price:260},
-  {id:"liver", cat:M, name:"Liver",       unit:"pack", pack:"450g", step:1, price:80},
-  {id:"gizz",  cat:M, name:"Gizzard",     unit:"pack", pack:"450g", step:1, price:100}
+  {id:"mince", cat:M, name:"Minced meat", unit:"pack", pack:"450g", step:1, price:259, mrp:260},
+  {id:"liver", cat:M, name:"Liver",       unit:"pack", pack:"450g", step:1, price:79, mrp:80},
+  {id:"gizz",  cat:M, name:"Gizzard",     unit:"pack", pack:"450g", step:1, price:99, mrp:100}
 ];
 // =======================================
 var qty = {}, mode = "Home delivery";
@@ -216,7 +218,7 @@ function build(){
     var sel = "";
     if(it.cuts){ sel = '<select class="cut" aria-label="Cut for '+it.name+'" data-cut="'+it.id+'">'+it.cuts.map(function(c){return '<option>'+c+'</option>'}).join("")+'</select>'; }
     h += '<div class="item'+(it.out ? ' out' : '')+'" id="r-'+it.id+'"><div class="info"><b>'+it.name+'</b>'+
-      '<span class="price">'+money(it.price)+' <small>per '+(it.pack ? it.pack+' pack' : it.unit)+'</small></span>'+sel+'</div>'+
+      '<div class="pricebox"><span class="price">'+money(it.price)+' <small>per '+(it.pack ? it.pack+' pack' : it.unit)+'</small></span>'+(it.mrp ? '<s class="mrp">MRP '+money(it.mrp)+'</s>' : '')+'</div>'+sel+'</div>'+
       '<div class="step"><button type="button" aria-label="Remove '+it.name+'" data-id="'+it.id+'" data-d="-1">−</button>'+
       '<span class="q" id="q-'+it.id+'">0</span>'+
       '<button type="button" aria-label="Add '+it.name+'" data-id="'+it.id+'" data-d="1">+</button></div></div>';
@@ -328,7 +330,8 @@ function loadSheet(){
       var name = (r[1] || "").trim(), price = parseFloat((r[3] || "").replace(/[^\d.]/g, ""));
       if(!name || isNaN(price)) return;
       var unit = (r[2] || "kg").trim(), pk = /pack/i.test(unit);
-      var it = {id:"s"+i, cat:(r[0] || "Items").trim(), name:name, price:price, out:/^(no|n|out|0|false)$/i.test((r[4] || "").trim())};
+      var mrp = parseFloat((r[4] || "").replace(/[^\d.]/g, ""));
+      var it = {id:"s"+i, cat:(r[0] || "Items").trim(), name:name, price:price, mrp:isNaN(mrp) ? null : mrp, out:/^(no|n|out|0|false)$/i.test((r[5] || "").trim())};
       if(pk){ it.unit = "pack"; it.pack = unit.replace(/\s*pack$/i, "").trim(); it.step = 1; }
       else { it.unit = unit; it.step = /^kg$/i.test(unit) ? 0.5 : 1; }
       if(/^chicken (skinless|with skin)$/i.test(name)) it.cuts = CUTS;
